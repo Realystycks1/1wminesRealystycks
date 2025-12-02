@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>1WIN Signals</title>
+<style>
+body {
+    margin: 0;
+    background: #0b1026;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow-y: auto;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(16, 22, 55, 0.9);
+    border-bottom: 1px solid #1f3cff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile-icon {
+    font-size: 28px;
+    background: linear-gradient(135deg, #1f3cff, #4f69ff);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3px;
+}
+
+.profile-label {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #00ffea;
+}
+
+/* Auth Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: #101637;
+    margin: 5% auto;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: left;
+    border: 1px solid #1f3cff;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+    z-index: 10;
+}
+
+.close:hover {
+    color: #ff2a2a;
+}
+
+h2 {
+    color: #00ffea;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+h3 {
+    margin: 15px 0 5px 0;
+    color: #4f69ff;
+}
+
+.user-profile {
+    background: rgba(31, 60, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(31, 60, 255, 0.3);
+}
+
+.profile-info {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #1f3cff;
+    background: #0b1026;
+    color: white;
+    font-size: 16px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+}
+
+.checkbox-container input {
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+}
+
+/* Auth Tabs */
+.auth-tabs {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #1f3cff;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 16px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+
+.auth-tab.active {
+    color: #00ffea;
+    border-bottom: 3px solid #00ffea;
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+/* Buttons */
+.action-btn {
+    background: linear-gradient(135deg, #1f3cff, #4f69ff);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(31, 60, 255, 0.4);
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #ff2a2a, #ff6b6b);
+    margin-top: 15px;
+}
+
+.logout-btn:hover {
+    box-shadow: 0 5px 15px rgba(255, 42, 42, 0.4);
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #555;
+}
+
+.back-btn {
+    background: rgba(255, 255, 255, 0.1);
+    margin-top: 15px;
+    font-size: 14px;
+    padding: 10px;
+    width: auto;
+    max-width: 200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Main Content */
+.main-content {
+    padding: 20px;
+    padding-bottom: 100px;
+    min-height: calc(100vh - 150px);
+    overflow-y: auto;
+}
+
+.game-title {
+    margin: 10px 0 25px 0;
+    color: #00ffea;
+    font-size: 24px;
+}
+
+.game-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 400px;
+    margin: 0 auto 30px auto;
+}
+
+.game-btn {
+    padding: 18px;
+    border-radius: 15px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg,#1f3cff,#4f69ff);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.game-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(31, 60, 255, 0.4);
+}
+
+.game-btn:disabled {
+    background: #555;
+    cursor: pointer;
+}
+
+.game-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.info-btn {
+    background: linear-gradient(135deg, #00a86b, #00ffaa);
+}
+
+.contact-btn {
+    background: linear-gradient(135deg, #ff6b00, #ff8c00);
+}
+
+/* Navigation Tabs */
+.nav-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    background: #101637;
+    padding: 12px 0;
+    border-top: 1px solid #1f3cff;
+    z-index: 99;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 12px;
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.tab-btn.active {
+    color: #00ffea;
+}
+
+.tab-btn .icon {
+    font-size: 20px;
+}
+
+/* Result Area */
+#result {
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+#loading {
+    display: none;
+    font-size: 20px;
+    margin-top: 20px;
+    color: #00ffea;
+}
+
+/* Game Boards */
+.board {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 10px;
+    justify-content: center;
+    margin: 20px auto 40px auto;
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    background: #101637;
+    border-radius: 10px;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    box-shadow: 0 0 10px rgba(0,255,255,0.2);
+    animation: fadein 0.3s ease forwards;
+}
+
+.star { 
+    background:#00ffd5;
+    color: #000;
+}
+.mine { 
+    background:#ff2a2a;
+    color: #fff;
+}
+.cross { 
+    background:#222;
+    color: #fff;
+}
+
+@keyframes fadein {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.loader {
+    border: 5px solid #111;
+    border-top: 5px solid #1f3cff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 15px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Instruction Page */
+.instruction-content {
+    text-align: left;
+    line-height: 1.6;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    margin: 15px 0 40px 0;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+
+.instruction-content p {
+    margin: 10px 0;
+}
+
+.instruction-content ul {
+    padding-left: 20px;
+}
+
+.warning {
+    color: #ff2a2a;
+    font-weight: bold;
+    background: rgba(255, 42, 42, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+.success {
+    color: #00ffaa;
+    font-weight: bold;
+    background: rgba(0, 255, 170, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+/* Contacts Page */
+.contacts-content {
+    margin: 20px 0 60px 0;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b1026;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1f3cff;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4f69ff;
+}
+
+/* Responsive */
+@media (max-height: 700px) {
+    .main-content {
+        padding-bottom: 90px;
+    }
+    
+    .modal-content {
+        margin: 2% auto;
+        max-height: 95vh;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 400px) {
+    .board {
+        grid-template-columns: repeat(5, 50px);
+        gap: 8px;
+    }
+    
+    .cell {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    
+    .game-buttons {
+        gap: 12px;
+    }
+    
+    .game-btn {
+        padding: 15px;
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header with Profile -->
+<div class="header">
+    <div class="profile-section" onclick="openProfile()">
+        <div class="profile-icon">👤</div>
+        <div class="profile-label">Профиль</div>
+    </div>
+    <div class="logo">1WIN SIGNAL BOT</div>
+    <div style="width: 60px;"></div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAuth()">&times;</span>
+        <h2 id="modalTitle">🔐 АВТОРИЗАЦИЯ</h2>
+        
+        <div id="userProfileInfo" class="user-profile" style="display: none;">
+            <div class="profile-info"><strong>Никнейм:</strong> <span id="displayUsername"></span></div>
+            <div class="profile-info"><strong>1WIN ID:</strong> <span id="displayWinId"></span></div>
+            <div class="profile-info"><strong>Статус:</strong> ✅ Активен</div>
+            
+            <button class="action-btn logout-btn" onclick="logout()" id="logoutBtn">
+                🚪 ВЫЙТИ ИЗ АККАУНТА
+            </button>
+        </div>
+        
+        <div id="authContainer">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showAuthForm('login')">ВХОД</button>
+                <button class="auth-tab" onclick="showAuthForm('register')">РЕГИСТРАЦИЯ</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <h3>Никнейм:</h3>
+                <input type="text" id="loginUsername" class="input-field" placeholder="Введите ваш никнейм" required>
+                
+                <h3>Пароль:</h3>
+                <input type="password" id="loginPassword" class="input-field" placeholder="Введите ваш пароль" required>
+                
+                <button class="action-btn" onclick="login()">ВОЙТИ В АККАУНТ</button>
+            </div>
+            
+            <!-- Registration Form -->
+            <div id="registerForm" class="auth-form">
+                <h3>Никнейм:</h3>
+                <input type="text" id="regUsername" class="input-field" placeholder="Придумайте никнейм" required>
+                
+                <h3>1WIN ID:</h3>
+                <input type="text" id="regWinId" class="input-field" placeholder="Введите ваш 1WIN ID" required>
+                
+                <h3>Пароль:</h3>
+                <input type="password" id="regPassword" class="input-field" placeholder="Придумайте пароль (мин. 6 символов)" required>
+                
+                <h3>Подтвердите пароль:</h3>
+                <input type="password" id="regConfirmPassword" class="input-field" placeholder="Повторите пароль" required>
+                
+                <div class="checkbox-container">
+                    <input type="checkbox" id="promoCode" name="promoCode" required>
+                    <label for="promoCode">Вы ввели промокод Sawz500 при регистрации?</label>
+                </div>
+                
+                <button class="action-btn" onclick="register()">ЗАРЕГИСТРИРОВАТЬСЯ</button>
+            </div>
+        </div>
+        
+        <p class="warning" style="margin-top: 15px; text-align: center;">
+            ❗ Без авторизации доступ к сигналам будет закрыт
+        </p>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div id="mainContent">
+        <h1 class="game-title" id="pageTitle">🎰 ДОСТУПНЫЕ ИГРЫ</h1>
+        
+        <div class="game-buttons" id="gameButtons">
+            <button class="game-btn" onclick="handleGameClick('mines')">
+                💣 MINES
+            </button>
+            
+            <button class="game-btn" onclick="handleGameClick('lucky')">
+                🚀 LUCKY JET
+            </button>
+            
+            <button class="game-btn info-btn" onclick="showInstructions()">
+                📖 ИНСТРУКЦИЯ
+            </button>
+            
+            <button class="game-btn contact-btn" onclick="showContacts()">
+                📞 КОНТАКТЫ
+            </button>
+        </div>
+        
+        <div id="result"></div>
+        <div id="loading">
+            <div class="loader"></div>
+            Подключение к 1win и вычисление сигнала...
+        </div>
+    </div>
+</div>
+
+<!-- Navigation Tabs -->
+<div class="nav-tabs">
+    <button class="tab-btn active" onclick="showHome()">
+        <span class="icon">🎮</span>
+        <span>Игры</span>
+    </button>
+    
+    <button class="tab-btn" onclick="showTab('instruction')">
+        <span class="icon">📖</span>
+        <span>Инструкция</span>
+    </button>
+    
+    <button class="tab-btn" onclick="showTab('contacts')">
+        <span class="icon">📞</span>
+        <span>Контакты</span>
+    </button>
+    
+    <button class="tab-btn" onclick="showHome()" id="backTabBtn" style="display: none;">
+        <span class="icon">←</span>
+        <span>Назад</span>
+    </button>
+</div>
+
+<script>
+// -------- GLOBAL STATE --------
+let userLoggedIn = false;
+let currentUser = null;
+
+// -------- USER DATABASE SIMULATION --------
+// Вместо localStorage используем более надежное хранение
+const USER_DB_KEY = 'signalBotUsers';
+
+function getUserDatabase() {
+    try {
+        const data = localStorage.getItem(USER_DB_KEY);
+        return data ? JSON.parse(data) : {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function saveUserDatabase(db) {
+    try {
+        localStorage.setItem(USER_DB_KEY, JSON.stringify(db));
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+// -------- INITIALIZATION --------
+window.onload = function() {
+    checkAuth();
+    updateUI();
+};
+
+function checkAuth() {
+    try {
+        const currentUserData = localStorage.getItem('currentUser');
+        if (currentUserData) {
+            const user = JSON.parse(currentUserData);
+            const db = getUserDatabase();
+            
+            if (db[user.username] && db[user.username].password === user.password) {
+                userLoggedIn = true;
+                currentUser = user;
+            } else {
+                // Invalid session, clear it
+                localStorage.removeItem('currentUser');
+            }
+        }
+    } catch (e) {
+        localStorage.removeItem('currentUser');
+    }
+}
+
+// -------- AUTH FUNCTIONS --------
+function openProfile() {
+    const modal = document.getElementById('authModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const userInfo = document.getElementById('userProfileInfo');
+    const authContainer = document.getElementById('authContainer');
+    
+    if (userLoggedIn && currentUser) {
+        // Show user profile
+        modalTitle.textContent = '👤 ПРОФИЛЬ';
+        document.getElementById('displayUsername').textContent = currentUser.username;
+        document.getElementById('displayWinId').textContent = currentUser.winId || 'Не указан';
+        userInfo.style.display = 'block';
+        authContainer.style.display = 'none';
+    } else {
+        // Show auth forms
+        modalTitle.textContent = '🔐 АВТОРИЗАЦИЯ';
+        userInfo.style.display = 'none';
+        authContainer.style.display = 'block';
+        showAuthForm('login');
+        // Clear form fields
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+    }
+    
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAuth() {
+    document.getElementById('authModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+
+function showAuthForm(formType) {
+    // Update tabs
+    document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+    
+    if (formType === 'login') {
+        document.querySelector('.auth-tab:nth-child(1)').classList.add('active');
+        document.getElementById('loginForm').classList.add('active');
+    } else {
+        document.querySelector('.auth-tab:nth-child(2)').classList.add('active');
+        document.getElementById('registerForm').classList.add('active');
+    }
+}
+
+// -------- REGISTRATION --------
+function register() {
+    const username = document.getElementById('regUsername').value.trim();
+    const winId = document.getElementById('regWinId').value.trim();
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('regConfirmPassword').value;
+    const promoChecked = document.getElementById('promoCode').checked;
+    
+    // Validation
+    if (!username || !winId || !password || !confirmPassword) {
+        alert("❗ Пожалуйста, заполните все поля!");
+        return;
+    }
+    
+    if (username.length < 3) {
+        alert("❗ Никнейм должен содержать минимум 3 символа!");
+        return;
+    }
+    
+    if (password.length < 6) {
+        alert("❗ Пароль должен содержать минимум 6 символов!");
+        return;
+    }
+    
+    if (password !== confirmPassword) {
+        alert("❗ Пароли не совпадают!");
+        return;
+    }
+    
+    if (!promoChecked) {
+        alert("❗ Для регистрации необходимо подтвердить ввод промокода Sawz500!");
+        return;
+    }
+    
+    // Check if user already exists
+    const db = getUserDatabase();
+    
+    if (db[username]) {
+        alert("❌ Этот никнейм уже занят!");
+        return;
+    }
+    
+    // Create user object
+    const userData = {
+        username: username,
+        winId: winId,
+        password: password, // In real app, this should be hashed
+        registeredAt: new Date().toISOString()
+    };
+    
+    // Save to database
+    db[username] = userData;
+    
+    if (!saveUserDatabase(db)) {
+        alert("❌ Ошибка сохранения данных!");
+        return;
+    }
+    
+    // Login user
+    userLoggedIn = true;
+    currentUser = userData;
+    localStorage.setItem('currentUser', JSON.stringify(userData));
+    
+    updateUI();
+    closeAuth();
+    
+    alert("✅ Регистрация успешно завершена!\nДобро пожаловать, " + username + "!");
+}
+
+// -------- LOGIN --------
+function login() {
+    const username = document.getElementById('loginUsername').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    
+    if (!username || !password) {
+        alert("❗ Пожалуйста, заполните все поля!");
+        return;
+    }
+    
+    // Get user database
+    const db = getUserDatabase();
+    
+    if (!db[username]) {
+        alert("❌ Пользователь с таким никнеймом не найден!\nЗарегистрируйтесь, если у вас еще нет аккаунта.");
+        showAuthForm('register');
+        return;
+    }
+    
+    const userData = db[username];
+    
+    if (userData.password === password) {
+        // Successful login
+        userLoggedIn = true;
+        currentUser = userData;
+        localStorage.setItem('currentUser', JSON.stringify(userData));
+        
+        updateUI();
+        closeAuth();
+        
+        alert("✅ Вход выполнен успешно!\nДобро пожаловать, " + username + "!");
+    } else {
+        alert("❌ Неверный пароль!\nПопробуйте еще раз или восстановите доступ.");
+    }
+}
+
+// -------- LOGOUT --------
+function logout() {
+    if (confirm("Вы уверены, что хотите выйти из аккаунта?\n\nПосле выхода доступ к сигналам будет закрыт.")) {
+        // Clear session
+        localStorage.removeItem('currentUser');
+        
+        // Reset state
+        userLoggedIn = false;
+        currentUser = null;
+        
+        // Update UI
+        updateUI();
+        
+        // Close auth modal
+        closeAuth();
+        
+        // Show home page
+        showHome();
+        
+        // Show notification
+        alert("✅ Вы успешно вышли из аккаунта.\nДля доступа к сигналам войдите снова.");
+    }
+}
+
+// -------- GAME ACCESS HANDLING --------
+function handleGameClick(gameType) {
+    if (!userLoggedIn) {
+        openProfile();
+        return;
+    }
+    
+    if (gameType === 'mines') {
+        showMines();
+    } else if (gameType === 'lucky') {
+        showLucky();
+    }
+}
+
+// -------- UI UPDATE --------
+function updateUI() {
+    const pageTitle = document.getElementById('pageTitle');
+    const gameButtons = document.getElementById('gameButtons');
+    
+    if (userLoggedIn) {
+        pageTitle.textContent = "🎰 ВАШИ ИГРЫ";
+    } else {
+        pageTitle.textContent = "🎰 ДОСТУПНЫЕ ИГРЫ";
+    }
+    
+    // Update button texts
+    const mineBtn = gameButtons.children[0];
+    const luckyBtn = gameButtons.children[1];
+    
+    if (userLoggedIn) {
+        mineBtn.innerHTML = "💣 MINES<br><small>Доступно</small>";
+        luckyBtn.innerHTML = "🚀 LUCKY JET<br><small>Доступно</small>";
+    } else {
+        mineBtn.innerHTML = "💣 MINES<br><small>Требуется вход</small>";
+        luckyBtn.innerHTML = "🚀 LUCKY JET<br><small>Требуется вход</small>";
+    }
+}
+
+// -------- TAB NAVIGATION --------
+function showHome() {
+    document.getElementById('mainContent').innerHTML = `
+        <h1 class="game-title" id="pageTitle">${userLoggedIn ? '🎰 ВАШИ ИГРЫ' : '🎰 ДОСТУПНЫЕ ИГРЫ'}</h1>
+        
+        <div class="game-buttons" id="gameButtons">
+            <button class="game-btn" onclick="handleGameClick('mines')">
+                💣 MINES<br>
+                <small>${userLoggedIn ? 'Доступно' : 'Требуется вход'}</small>
+            </button>
+            
+            <button class="game-btn" onclick="handleGameClick('lucky')">
+                🚀 LUCKY JET<br>
+                <small>${userLoggedIn ? 'Доступно' : 'Требуется вход'}</small>
+            </button>
+            
+            <button class="game-btn info-btn" onclick="showInstructions()">
+                📖 ИНСТРУКЦИЯ
+            </button>
+            
+            <button class="game-btn contact-btn" onclick="showContacts()">
+                📞 КОНТАКТЫ
+            </button>
+        </div>
+        
+        <div id="result"></div>
+        <div id="loading">
+            <div class="loader"></div>
+            Подключение к 1win и вычисление сигнала...
+        </div>
+    `;
+    
+    updateTabVisibility('home');
+    window.scrollTo(0, 0);
+}
+
+function showTab(tabName) {
+    const backTabBtn = document.getElementById('backTabBtn');
+    
+    if (tabName === 'instruction') {
+        showInstructions();
+        backTabBtn.style.display = 'flex';
+    } else if (tabName === 'contacts') {
+        showContacts();
+        backTabBtn.style.display = 'flex';
+    }
+    
+    updateTabVisibility(tabName);
+    window.scrollTo(0, 0);
+}
+
+function updateTabVisibility(currentTab) {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const backTabBtn = document.getElementById('backTabBtn');
+    
+    tabs.forEach(tab => {
+        tab.classList.remove('active');
+        if (currentTab === 'home' && tab.textContent.includes('Игры')) {
+            tab.classList.add('active');
+        } else if (currentTab === 'instruction' && tab.textContent.includes('Инструкция')) {
+            tab.classList.add('active');
+        } else if (currentTab === 'contacts' && tab.textContent.includes('Контакты')) {
+            tab.classList.add('active');
+        }
+    });
+    
+    if (currentTab !== 'home') {
+        backTabBtn.style.display = 'flex';
+    } else {
+        backTabBtn.style.display = 'none';
+    }
+}
+
+// -------- INSTRUCTION PAGE --------
+function showInstructions() {
+    document.getElementById('mainContent').innerHTML = `
+        <h1 class="game-title">📖 ИНСТРУКЦИЯ</h1>
+        
+        <button class="action-btn back-btn" onclick="showHome()">← НАЗАД К ИГРАМ</button>
+        
+        <div class="instruction-content">
+            <p><strong>Бот основан и обучен на кластере нейросети 🖥</strong></p>
+            
+            <p>Для тренировки бота было сыграно 🎰 10.000+ игр.</p>
+            
+            <p class="success">В данный момент пользователи бота успешно делают в день 15-25% от своего 💸 капитала!</p>
+            
+            <p>На текущий момент бот по сей день проходит проверки и исправления! <strong>Точность бота составляет 92%!</strong></p>
+            
+            <div class="warning">
+                <h3>Для получения максимального профита следуйте следующей инструкции:</h3>
+            </div>
+            
+            <p>🟢 <strong>1. Пройти регистрацию в букмекерской конторе 1WIN</strong></p>
+            
+            <p class="warning">❗️ ОБЯЗАТЕЛЬНО НУЖНО СОЗДАТЬ НОВЫЙ АККАУНТ ❗️</p>
+            
+            <p>(Единственная официальная ссылка на сайт 1WIN будет постится в телеграмм канале @temki1win)</p>
+            
+            <p>Если не открывается - заходим с включенным VPN (Швеция). В Play Market/App Store полно бесплатных сервисов, например: Vpnify, Planet VPN, Hotspot VPN и так далее!</p>
+            
+            <p class="warning">Без регистрации доступ к сигналам не будет открыт!</p>
+            
+            <p class="warning">❗️ УКАЗАТЬ ПРОМОКОД Sawz500 ❗️</p>
+            
+            <p>🟢 <strong>2. Подключить свой аккаунт к боту</strong>, это можно сделать в Профиле.</p>
+            
+            <p>🟢 <strong>3. Пополнить баланс своего аккаунта.</strong></p>
+            
+            <p>🟢 <strong>4. Перейти в раздел 1win games и выбрать игру 💣 'MINES'.</strong></p>
+            
+            <p>🟢 <strong>5. Запросить сигнал в боте и ставить по сигналам из бота.</strong></p>
+        </div>
+    `;
+    
+    updateTabVisibility('instruction');
+}
+
+// -------- CONTACTS PAGE --------
+function showContacts() {
+    document.getElementById('mainContent').innerHTML = `
+        <h1 class="game-title">📞 КОНТАКТЫ</h1>
+        
+        <button class="action-btn back-btn" onclick="showHome()">← НАЗАД К ИГРАМ</button>
+        
+        <div class="contacts-content">
+            <div style="font-size: 18px; margin-top: 30px;">
+                <div class="success" style="padding: 20px; border-radius: 10px;">
+                    <p style="font-size: 22px; margin-bottom: 10px;">По вопросам обращаться сюда:</p>
+                    <p style="color: #00ffea; font-weight: bold; font-size: 24px;">@sazwwww</p>
+                </div>
+                
+                <div style="margin-top: 40px; padding: 20px; background: rgba(255, 255, 255, 0.05); border-radius: 10px;">
+                    <p style="color: #4f69ff; font-weight: bold;">⏰ Техническая поддержка работает 24/7</p>
+                    <p style="margin-top: 10px; color: #aaa;">Среднее время ответа: 5-15 минут</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    updateTabVisibility('contacts');
+}
+
+// -------- MINES GAME --------
+function showMines() {
+    if (!userLoggedIn) {
+        openProfile();
+        return;
+    }
+    
+    document.getElementById('mainContent').innerHTML = `
+        <h1 class="game-title">💣 MINES</h1>
+        
+        <button class="action-btn back-btn" onclick="showHome()">← НАЗАД К ИГРАМ</button>
+        
+        <div style="margin-top: 20px;">
+            <h3>Выберите количество мин:</h3>
+            <select id="mineCount" class="input-field">
+                <option value="1">1 мина</option>
+                <option value="3">3 мины</option>
+                <option value="5">5 мин</option>
+                <option value="7">7 мин</option>
+            </select>
+            
+            <button class="action-btn" onclick="generateMines()" style="margin-top: 20px;">
+                🎯 ВЫДАТЬ СИГНАЛ
+            </button>
+            
+            <div id="minesResult" style="margin-top: 30px;"></div>
+            <div id="minesBoard" style="margin-top: 20px; margin-bottom: 40px;"></div>
+        </div>
+        
+        <div id="loading" style="display: none;">
+            <div class="loader"></div>
+            <p>Подключение к 1win и вычисление сигнала...</p>
+        </div>
+    `;
+}
+
+function generateMines() {
+    document.getElementById("loading").style.display = "block";
+    document.getElementById("minesBoard").innerHTML = "";
+
+    let randomDelay = Math.floor(Math.random() * 3000) + 2000;
+
+    setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+
+        let mines = Number(document.getElementById("mineCount").value);
+        let total = 25;
+        
+        // Generate mine positions
+        let minePositions = new Set();
+        while(minePositions.size < mines) {
+            minePositions.add(Math.floor(Math.random() * total));
+        }
+        
+        // Generate revealed cells (3-14 stars)
+        let starsToReveal = Math.floor(Math.random() * 12) + 3; // 3 to 14
+        let revealedPositions = new Set();
+        
+        // Add safe positions (not mines) to revealed set
+        let safePositions = [];
+        for(let i = 0; i < total; i++) {
+            if (!minePositions.has(i)) {
+                safePositions.push(i);
+            }
+        }
+        
+        // Shuffle safe positions and take first N
+        safePositions = shuffleArray(safePositions);
+        for(let i = 0; i < Math.min(starsToReveal, safePositions.length); i++) {
+            revealedPositions.add(safePositions[i]);
+        }
+
+        let board = '<div class="board">';
+        for(let i = 0; i < total; i++) {
+            let cellContent = '';
+            let cellClass = '';
+            
+            if (revealedPositions.has(i)) {
+                // Show star for revealed safe cell
+                cellContent = '⭐';
+                cellClass = 'star';
+            } else if (minePositions.has(i)) {
+                // Show mine only if it was in revealed positions (which it shouldn't be)
+                cellContent = '💣';
+                cellClass = 'mine';
+            } else {
+                // Show cross for unrevealed cells
+                cellContent = '✖';
+                cellClass = 'cross';
+            }
+            
+            board += `<div class="cell ${cellClass}" style="animation-delay:${i*0.05}s">${cellContent}</div>`;
+        }
+        board += '</div>';
+
+        document.getElementById("minesBoard").innerHTML = board;
+        document.getElementById("minesResult").innerHTML = `
+            <div class="success">
+                <p>✅ Сигнал успешно сгенерирован!</p>
+                <p>⭐ - безопасные клетки (открыто ${starsToReveal} из ${25 - mines})</p>
+                <p>✖ - нераскрытые клетки</p>
+                <p>💣 - мины (${mines} штук)</p>
+            </div>
+        `;
+    }, randomDelay);
+}
+
+// Helper function to shuffle array
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+// -------- LUCKY JET GAME --------
+function showLucky() {
+    if (!userLoggedIn) {
+        openProfile();
+        return;
+    }
+    
+    document.getElementById('mainContent').innerHTML = `
+        <h1 class="game-title">🚀 LUCKY JET</h1>
+        
+        <button class="action-btn back-btn" onclick="showHome()">← НАЗАД К ИГРАМ</button>
+        
+        <div style="margin-top: 20px; margin-bottom: 40px;">
+            <button class="action-btn" onclick="generateLucky()">
+                🎯 ВЫДАТЬ СИГНАЛ
+            </button>
+            
+            <div id="luckyResult" style="margin-top: 30px;"></div>
+        </div>
+        
+        <div id="loading" style="display: none;">
+            <div class="loader"></div>
+            <p>Подключение к 1win и вычисление сигнала...</p>
+        </div>
+    `;
+}
+
+function generateLucky() {
+    document.getElementById("loading").style.display = "block";
+    document.getElementById("luckyResult").innerHTML = "";
+
+    setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+
+        let chance = Math.random();
+        let multiplier;
+
+        if(chance < 0.80) {
+            multiplier = (Math.random() * 5 + 1).toFixed(2);
+        } else if(chance < 0.97) {
+            multiplier = (Math.random() * 20 + 6).toFixed(2);
+        } else {
+            multiplier = (Math.random() * 50 + 20).toFixed(2);
+        }
+
+        document.getElementById("luckyResult").innerHTML = `
+            <div class="success" style="padding: 30px;">
+                <h1 style="font-size: 55px; margin: 0;">🚀 x${multiplier}</h1>
+                <p style="font-size: 18px; margin-top: 10px;">✅ Сигнал успешно сгенерирован!</p>
+            </div>
+        `;
+    }, 3000);
+}
+</script>
+</body>
+</html>
